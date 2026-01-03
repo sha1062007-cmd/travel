@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Profile | GlobeTrotter</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .profile-header {
+            background: var(--muted);
+            padding: 4rem 0;
+            margin-bottom: 4rem;
+        }
+
+        .avatar-lg {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            font-weight: 800;
+            box-shadow: var(--shadow-xl);
+        }
+    </style>
+</head>
+
+<body class="animate-fade-in">
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span>🌍</span> GlobeTrotter
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="planner.html">Planner</a>
+                <a href="profile.html" class="active">Profile</a>
+                <div
+                    style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                    AW</div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="profile-header pt-32">
+        <div class="container flex items-center gap-12">
+            <div class="avatar-lg">AW</div>
+            <div>
+                <h1 style="font-size: 3rem; margin-bottom: 0.5rem;">Alex Walker</h1>
+                <p style="color: var(--muted-foreground); font-size: 1.2rem;">Adventurer • Paris Enthusiast • Budget
+                    Traveler</p>
+                <div class="flex gap-4 mt-6">
+                    <button class="btn btn-primary">Edit Profile</button>
+                    <button class="btn btn-outline">Settings</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mb-24">
+        <div class="grid" style="grid-template-columns: 2fr 1fr; gap: 4rem;">
+            <div>
+                <h2 style="margin-bottom: 2rem;">My Travel Stats</h2>
+                <div class="grid" style="grid-template-columns: repeat(2, 1fr); gap: 2rem;">
+                    <div class="card glass">
+                        <h3>Cities Visited</h3>
+                        <div style="font-size: 3rem; font-weight: 800; color: var(--primary);">42</div>
+                    </div>
+                    <div class="card glass">
+                        <h3>Countries</h3>
+                        <div style="font-size: 3rem; font-weight: 800; color: var(--secondary);">12</div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h2 style="margin-bottom: 2rem;">Preferences</h2>
+                <div class="card">
+                    <p style="font-weight: 600; margin-bottom: 1rem;">Default Currency: <strong>USD ($)</strong></p>
+                    <p style="font-weight: 600; margin-bottom: 1rem;">Notification: <strong>Enabled</strong></p>
+                    <p style="font-weight: 600;">Theme: <strong>Light</strong></p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="py-12" style="background: var(--foreground); color: white; text-align: center;">
+        <p>&copy; 2026 GlobeTrotter Profile Page.</p>
+    </footer>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

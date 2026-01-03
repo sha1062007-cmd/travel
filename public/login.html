@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | GlobeTrotter</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 450px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+        input {
+            width: 100%;
+            padding: 1rem 1.2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+        }
+    </style>
+</head>
+
+<body class="animate-fade-in">
+    <div class="auth-container">
+        <div class="auth-blob" style="top: -100px; left: -100px; background: var(--primary);"></div>
+        <div class="auth-blob" style="bottom: -100px; right: -100px; background: var(--secondary);"></div>
+
+        <div class="auth-card">
+            <div class="card glass" style="padding: 3rem; border-radius: var(--radius-2xl);">
+                <div style="text-align: center; margin-bottom: 2.5rem;">
+                    <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                        <span>🌍</span> GlobeTrotter
+                    </a>
+                    <h1 style="font-size: 2rem;">Welcome Back</h1>
+                    <p style="color: var(--muted-foreground); margin-top: 0.5rem;">Sign in to continue your adventure.
+                    </p>
+                </div>
+
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="traveler@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <div style="display: flex; justify-content: space-between; align-items: center;">
+                            <label for="password">Password</label>
+                            <a href="#" style="font-size: 0.8rem; color: var(--primary); font-weight: 600;">Forgot?</a>
+                        </div>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-full"
+                        style="width: 100%; padding: 1.2rem; font-size: 1.1rem; margin-top: 1rem;">
+                        Sign In
+                    </button>
+                </form>
+
+                <div style="text-align: center; margin-top: 2rem; font-size: 0.9rem;">
+                    <p style="color: var(--muted-foreground);">
+                        Don't have an account? <a href="signup.html"
+                            style="color: var(--primary); font-weight: 700;">Create one</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/auth/login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    // Store user in basic localStorage for demo persistence
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    window.location.href = 'dashboard.html';
+                } else {
+                    alert('Error: ' + (data.error || 'Invalid credentials'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error to server');
+            }
+        });
+    </script>
+</body>
+
+</html>

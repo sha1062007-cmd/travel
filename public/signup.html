@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | GlobeTrotter</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--background);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .auth-blob {
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: var(--primary);
+            filter: blur(150px);
+            opacity: 0.15;
+            z-index: 0;
+            border-radius: 50%;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 480px;
+            position: relative;
+            z-index: 10;
+            padding: 20px;
+        }
+
+        .input-group {
+            margin-bottom: 1.2rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--foreground);
+        }
+
+        input {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border);
+            background: var(--glass-bg);
+            backdrop-filter: var(--glass-blur);
+            font-family: inherit;
+            transition: all 0.2s;
+        }
+
+        input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1);
+        }
+    </style>
+</head>
+
+<body class="animate-fade-in">
+    <div class="auth-container">
+        <div class="auth-blob" style="top: -100px; right: -100px; background: var(--primary);"></div>
+        <div class="auth-blob" style="bottom: -100px; left: -100px; background: var(--secondary);"></div>
+
+        <div class="auth-card">
+            <div class="card glass" style="padding: 3rem; border-radius: var(--radius-2xl);">
+                <div style="text-align: center; margin-bottom: 2rem;">
+                    <a href="index.html" class="logo" style="justify-content: center; margin-bottom: 1rem;">
+                        <span>🌍</span> GlobeTrotter
+                    </a>
+                    <h1 style="font-size: 2rem;">Join the Journey</h1>
+                    <p style="color: var(--muted-foreground); margin-top: 0.5rem;">Start planning your dream multi-city
+                        trip.</p>
+                </div>
+
+                <form id="signupForm">
+                    <div class="input-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" placeholder="Alex Walker" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="traveler@example.com" required>
+                    </div>
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="••••••••" required>
+                    </div>
+
+                    <p
+                        style="font-size: 0.75rem; color: var(--muted-foreground); text-align: center; margin: 1.5rem 0;">
+                        By joining, you agree to our <a href="#" style="color: var(--primary);">Terms</a> and <a
+                            href="#" style="color: var(--primary);">Privacy Policy</a>.
+                    </p>
+
+                    <button type="submit" class="btn btn-primary w-full"
+                        style="width: 100%; padding: 1.2rem; font-size: 1.1rem;">
+                        Create Account
+                    </button>
+                </form>
+
+                <div style="text-align: center; margin-top: 2rem; font-size: 0.9rem;">
+                    <p style="color: var(--muted-foreground);">
+                        Already have an account? <a href="login.html"
+                            style="color: var(--primary); font-weight: 700;">Sign In</a>
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signupForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const response = await fetch('/api/auth/signup', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    alert('Signup successful! Please sign in.');
+                    window.location.href = 'login.html';
+                } else {
+                    alert('Error: ' + (data.error || 'Check your details'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Connection error to server');
+            }
+        });
+    </script>
+</body>
+
+</html>

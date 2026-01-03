@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Your Trip | GlobeTrotter</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+
+<body class="animate-fade-in">
+    <nav class="navbar scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span>🌍</span> GlobeTrotter
+            </a>
+            <div class="nav-links">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="planner.html" class="active">Planner</a>
+                <a href="profile.html">Profile</a>
+                <div
+                    style="width: 40px; height: 40px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700;">
+                    AW</div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="py-24 pt-32">
+        <div class="container">
+            <div class="flex flex-col lg:flex-row gap-12">
+
+                <!-- Main Builder Area -->
+                <div style="flex: 2;">
+                    <header class="mb-12">
+                        <div class="flex items-center gap-4 mb-4">
+                            <span class="badge badge-success"
+                                style="background: var(--primary); color: white;">Editing</span>
+                            <span style="color: var(--muted-foreground);">Last saved 2m ago</span>
+                        </div>
+                        <h1 id="tripTitle" style="font-size: 3rem; margin-bottom: 0.5rem; outline: none;"
+                            contenteditable="true">European Summer Escape</h1>
+                        <p style="color: var(--muted-foreground); font-size: 1.2rem;">Jun 15 - Jun 30, 2026</p>
+                    </header>
+
+                    <div id="timeline" class="timeline">
+                        <!-- Cities will be injected here -->
+                    </div>
+
+                    <button id="addCityBtn" class="btn btn-outline"
+                        style="margin-left: 3rem; margin-top: 1rem; border-style: dashed;">
+                        <span>+</span> Add Another City
+                    </button>
+                </div>
+
+                <!-- Sidebar Toolset -->
+                <div class="planner-sidebar" style="flex: 1;">
+                    <div class="card glass" style="margin-bottom: 2rem;">
+                        <h3 style="margin-bottom: 1.5rem;">Budget Overview</h3>
+                        <div class="flex justify-between items-center mb-2">
+                            <span style="font-weight: 600;">Total Estimated</span>
+                            <span id="totalCost" style="font-weight: 800; font-size: 1.5rem;">$0</span>
+                        </div>
+                        <p style="font-size: 0.85rem; color: var(--muted-foreground);">Budget Limit: $5,000</p>
+                        <div class="budget-progress">
+                            <div id="budgetFill" class="budget-fill" style="width: 0%;"></div>
+                        </div>
+                        <p id="budgetAlert"
+                            style="margin-top: 0.8rem; font-size: 0.8rem; color: var(--error); display: none;">⚠️
+                            Approaching your budget limit!</p>
+                    </div>
+
+                    <div class="card">
+                        <h3 style="margin-bottom: 1rem;">Quick Tools</h3>
+                        <button class="btn btn-outline w-full mb-3"
+                            style="width: 100%; justify-content: flex-start; gap: 10px;">
+                            <span>🗺️</span> View Map
+                        </button>
+                        <button class="btn btn-outline w-full mb-3"
+                            style="width: 100%; justify-content: flex-start; gap: 10px;">
+                            <span>📊</span> Cost Breakdown
+                        </button>
+                        <button id="saveTripBtn" class="btn btn-primary w-full" style="width: 100%; margin-top: 1rem;">
+                            Save & Share Plan
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <!-- Activity Modal (Hidden by default) -->
+    <div id="activityModal" class="glass"
+        style="position: fixed; inset: 0; z-index: 1000; display: none; align-items: center; justify-content: center; background: rgba(0,0,0,0.5);">
+        <div class="card" style="width: 100%; max-width: 400px;">
+            <h3 style="margin-bottom: 1.5rem;">Add Activity</h3>
+            <div style="margin-bottom: 1rem;">
+                <label style="display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">Activity
+                    Name</label>
+                <input type="text" id="actName" placeholder="e.g. Visit Eiffel Tower" class="form-input"
+                    style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border);">
+            </div>
+            <div style="margin-bottom: 1.5rem;">
+                <label style="display: block; font-size: 0.9rem; font-weight: 600; margin-bottom: 0.5rem;">Cost
+                    ($)</label>
+                <input type="number" id="actCost" placeholder="0" class="form-input"
+                    style="width: 100%; padding: 0.8rem; border-radius: 8px; border: 1px solid var(--border);">
+            </div>
+            <div class="flex gap-4">
+                <button onclick="closeModal()" class="btn btn-outline" style="flex: 1;">Cancel</button>
+                <button id="confirmActBtn" class="btn btn-primary" style="flex: 1;">Add</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/planner.js"></script>
+</body>
+
+</html>

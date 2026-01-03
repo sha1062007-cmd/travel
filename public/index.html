@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GlobeTrotter | Empowering Personalized Travel Planning</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <nav class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">
+                <span>🌍</span> GlobeTrotter
+            </a>
+            <div class="nav-links">
+                <a href="#features">Features</a>
+                <a href="#destinations">Destinations</a>
+                <a href="login.html">Login</a>
+                <a href="signup.html" class="btn btn-primary" style="padding: 0.6rem 1.2rem;">Sign Up</a>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <img src="travel_hero_banner.png" alt="Travel Banner" class="hero-img">
+        <div class="hero-content animate-fade-in">
+            <h1 style="font-size: 4rem; margin-bottom: 1.5rem;">Your Journey, <span class="text-primary font-italic">Perfectly</span> Planned.</h1>
+            <p style="font-size: 1.5rem; opacity: 0.9; margin-bottom: 2.5rem;">Create multi-city itineraries, manage budgets, and discover hidden gems with GlobeTrotter's intelligent travel planner.</p>
+            <div class="flex justify-center gap-4">
+                <a href="signup.html" class="btn btn-primary">Start Planning Now</a>
+                <a href="#destinations" class="btn glass" style="color: white; border: 1px solid rgba(255,255,255,0.3);">Explore Destinations</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="destinations" class="py-24">
+        <div class="container">
+            <h2 class="section-title">Recommended Destinations</h2>
+            <p class="section-subtitle">Hand-picked wonders for your next adventure.</p>
+            
+            <div class="dest-grid">
+                <div class="dest-card card">
+                    <img src="https://images.unsplash.com/photo-1502602898657-3e917247a183?auto=format&fit=crop&w=400&q=80" alt="Paris" class="dest-img">
+                    <div class="dest-info">
+                        <h3>Paris</h3>
+                        <p style="color: var(--muted-foreground);">France • $$</p>
+                    </div>
+                </div>
+                <div class="dest-card card">
+                    <img src="https://images.unsplash.com/photo-1540959733332-eab4deabeeaf?auto=format&fit=crop&w=400&q=80" alt="Tokyo" class="dest-img">
+                    <div class="dest-info">
+                        <h3>Tokyo</h3>
+                        <p style="color: var(--muted-foreground);">Japan • $$$</p>
+                    </div>
+                </div>
+                <div class="dest-card card">
+                    <img src="https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=400&q=80" alt="Santorini" class="dest-img">
+                    <div class="dest-info">
+                        <h3>Santorini</h3>
+                        <p style="color: var(--muted-foreground);">Greece • $$</p>
+                    </div>
+                </div>
+                <div class="dest-card card">
+                    <img src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=400&q=80" alt="Bali" class="dest-img">
+                    <div class="dest-info">
+                        <h3>Bali</h3>
+                        <p style="color: var(--muted-foreground);">Indonesia • $</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="features" class="py-24" style="background: var(--muted);">
+        <div class="container" style="text-align: center;">
+            <h2 class="section-title">Why GlobalTrotters Love Us</h2>
+            <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 3rem; margin-top: 4rem;">
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 1.5rem;">🗓️</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Multi-City Planner</h3>
+                    <p style="color: var(--muted-foreground);">Seamlessly organize stops across countries with our drag-and-drop itinerary builder.</p>
+                </div>
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 1.5rem;">💰</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Smart Budgeting</h3>
+                    <p style="color: var(--muted-foreground);">Keep your expenses in check with real-time cost breakdowns and over-budget alerts.</p>
+                </div>
+                <div>
+                    <div style="font-size: 3rem; margin-bottom: 1.5rem;">🤝</div>
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Easy Sharing</h3>
+                    <p style="color: var(--muted-foreground);">Collaborate with friends or inspire the world by sharing your public travel plans.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-24" style="background: var(--foreground); color: white; text-align: center;">
+        <div class="container">
+            <p>&copy; 2026 GlobeTrotter. Built for the Hackathon with passion.</p>
+        </div>
+    </footer>
+
+    <script src="js/app.js"></script>
+</body>
+</html>
